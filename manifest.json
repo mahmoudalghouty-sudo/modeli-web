@@ -1,0 +1,31 @@
+{
+  "name": "موديلي",
+  "short_name": "موديلي",
+  "description": "تطبيق تجار ومسوّقات الملابس",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/modeli-web/",
+  "scope": "/modeli-web/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F3EE",
+  "theme_color": "#F7F3EE",
+  "icons": [
+    {
+      "src": "/modeli-web/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/modeli-web/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/modeli-web/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

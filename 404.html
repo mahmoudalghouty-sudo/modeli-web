@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>موديلي</title>
+    <meta name="theme-color" content="#F7F3EE" />
+    <link rel="manifest" href="/modeli-web/manifest.json" />
+    <link rel="apple-touch-icon" href="/modeli-web/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="موديلي" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      html, body { height: 100%; background: #F7F3EE; }
+      body { overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+      #root { display: flex; height: 100%; flex: 1; }
+      /* سفاري بيكبّر الصفحة لما تكبس على خانة كتابة خطها أصغر من 16 */
+      input, textarea, select { font-size: 16px !important; }
+    </style>
+    <script>
+      // ذاكرة الموقع: بتخلّيه يفتح بدون نت، وبتستقبل الإشعارات
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () { navigator.serviceWorker.register('/modeli-web/sw.js', { scope: '/modeli-web/' }).catch(function () {}); });
+      }
+    </script>
+  <link rel="icon" href="/modeli-web/favicon.ico"/></head>
+  <body>
+    <noscript>لازم تفعّل JavaScript عشان يشتغل موديلي.</noscript>
+    <div id="root"></div>
+  <script src="/modeli-web/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/modeli-web/_expo/static/js/web/__common-1b8d925f7b7eb62b9d336abcbe74f8ad.js" defer></script><script src="/modeli-web/_expo/static/js/web/entry-8e5f232039ceea3d2b9fa0417d79345b.js" defer></script>
+</body>
+</html>
