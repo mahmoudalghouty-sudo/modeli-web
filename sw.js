@@ -22,13 +22,13 @@ self.addEventListener('fetch', (e) => {
   // الصفحة: من النت أول
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
-      try {
-        const res = await fetch(req);
-        const c = await caches.open(CACHE); c.put(BASE + '/', res.clone());
-        return res;
-      } catch {
-        return (await caches.match(BASE + '/')) || Response.error();
-      }
+      const net = fetch(req).then(async (res) => { if (res.ok) { const c = await caches.open(CACHE); await c.put(BASE + '/', res.clone()); } return res; });
+      const old = await caches.match(BASE + '/');
+      if (!old) return net;
+      // النت بطيء: بنفتح من النسخة اللي على الجوال، والجديدة بتنحفظ للمرة الجاية
+      const wait = new Promise((r) => setTimeout(() => r(old), 900));
+      e.waitUntil(net.catch(() => {}));
+      return Promise.race([net.catch(() => old), wait]);
     })());
     return;
   }
